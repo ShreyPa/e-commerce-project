@@ -20,11 +20,25 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+  if (err.name === "ValidationError") {
+    const message = Object.values(err.errors).map((e) => e.message).join(", ");
+    return res.status(400).json({ message });
+  }
+  if (err.code === 11000) {
+    return res.status(409).json({ message: "A record with that value already exists" });
+  }
+
   console.error(err);
-  res.status(err.status || 500).json({ message: err.message || "Internal server error" });
+  const status = err.status || 500;
+  res.status(status).json({ message: status === 500 ? "Internal server error" : err.message });
 });
 
 const startServer = async () => {
+  if (!process.env.JWT_SECRET) {
+    console.error("JWT_SECRET is not set. Copy .env.example to .env and fill it in.");
+    process.exit(1);
+  }
+
   await connectDB();
   app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);

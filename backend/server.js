@@ -9,6 +9,7 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5001;
+console.log("PORT:", PORT);
 
 app.use(express.json());
 app.use(cookieParser());

@@ -6,9 +6,13 @@ A full-stack e-commerce store, currently in early development. The Express backe
 
 **In use:** Node.js, Express, MongoDB (Mongoose), JWT auth with httpOnly cookies, bcrypt password hashing
 
-**Planned:** Redis (caching and sessions), Stripe (payments), Cloudinary (product images), Tailwind (frontend)
+**Frontend:** React, Vite, Tailwind CSS, React Router, Zustand
+
+**Planned:** Redis (caching and sessions), Stripe (payments), Cloudinary (product images)
 
 ## Setup
+
+### Backend
 
 ```bash
 npm install
@@ -17,6 +21,24 @@ npm run dev
 ```
 
 The API runs on `http://localhost:5001` by default.
+
+For a local database, run MongoDB in Docker and keep the default `MONGO_URI`:
+
+```bash
+docker run -d --name ecommerce-mongo -p 27017:27017 mongo:7
+```
+
+### Frontend
+
+In a second terminal, with the backend running:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. Vite forwards `/api` requests to the backend, so the auth cookie works without any CORS setup.
 
 ## API
 

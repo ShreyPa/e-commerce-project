@@ -1,11 +1,13 @@
-export const signup =async (req, res) => {
-  res.send("Sign up route called");
-}
+// Placeholder handlers: replace with real signup/login/logout logic.
 
-export const login =async (req, res) => {
-  res.send("Login route called");
-}
+export const signup = async (req, res) => {
+  res.status(501).json({ message: "Signup not implemented yet" });
+};
 
-export const logout =async (req, res) => {
-  res.send("Logout route called");
-}
+export const login = async (req, res) => {
+  res.status(501).json({ message: "Login not implemented yet" });
+};
+
+export const logout = async (req, res) => {
+  res.status(501).json({ message: "Logout not implemented yet" });
+};
